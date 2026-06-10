@@ -1,4 +1,10 @@
-<!DOCTYPE html>
+<!DOCTYPE html><script type="application/json" id="cowork-artifact-meta">
+{
+  "name": "Recruiting Playbook",
+  "schemaVersion": 1,
+  "description": "Red Oak full-lifecycle recruiting playbook — 6 phases from Approval through Onboarding, with expandable checklists per stage. Built from Maggie's two draft SOPs."
+}
+</script>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -88,6 +94,19 @@
   .skill-callout strong { font-weight: 700; color: #555; }
 
   footer { padding: 20px 28px; font-size: 11px; color: var(--gray-mid); border-top: 1px solid var(--border); background: white; margin-top: 8px; }
+
+  .track-btn { background: var(--gray-light); border: 1px solid var(--border); border-radius: 4px; padding: 6px 12px; font-family: 'Roboto', sans-serif; font-size: 11px; font-weight: 600; color: var(--gray-mid); cursor: pointer; text-transform: uppercase; letter-spacing: 0.04em; transition: all 0.15s; }
+  .track-btn.active { background: var(--red); color: white; border-color: var(--red); }
+  .level-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; margin-top: 4px; }
+  .level-card { border: 1.5px solid var(--border); border-radius: 5px; padding: 10px 12px; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+  .level-card:hover { border-color: var(--red); background: #fafafa; }
+  .level-card.selected { border-color: var(--red); background: var(--red-light); }
+  .level-code { font-size: 13px; font-weight: 700; color: var(--red); margin-bottom: 2px; }
+  .level-title-name { font-size: 12.5px; font-weight: 600; color: var(--gray-dark); }
+  .level-exp { font-size: 11px; color: var(--gray-mid); margin: 2px 0 5px; }
+  .level-signal { font-size: 11.5px; color: var(--text); line-height: 1.45; }
+  .level-track-label { font-size: 11px; color: #aaa; margin-bottom: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+  .level-decision-bar { display: none; margin-top: 14px; padding: 10px 14px; background: var(--red-light); border-left: 3px solid var(--red); border-radius: 0 4px 4px 0; font-size: 13px; color: var(--gray-dark); align-items: center; justify-content: space-between; }
 </style>
 </head>
 <body>
@@ -173,11 +192,100 @@
     <div class="section-body">
       <ul class="checklist">
         <li>People researches market salary</li>
-        <li>Salary range confirmed with Lynn</li>
+        <li>Salary range confirmed with Finance</li>
         <li>People drafts JD if one does not exist</li>
       </ul>
     </div>
   </div>
+
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <div class="section-label"></div>
+      <div class="section-title">Prepare Needs Assessment <span class="skill-badge">na-cleanup</span></div>
+      <div class="section-toggle">&#9660;</div>
+    </div>
+    <div class="section-body">
+      <p style="font-size:12.5px;color:#888;margin:10px 0 6px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;">Key questions to bring to the kickoff call</p>
+      <ul class="checklist">
+        <li>What will this role be coming into on Day 1?</li>
+        <li>What pain points is the new hire expected to solve?</li>
+        <li>Who does this role report to, and are there direct reports?</li>
+        <li>What type of person will best complement the team?</li>
+        <li>What does success look like in the first 90 days? First year?</li>
+        <li>Key competencies: industry exposure, systems familiarity, preferred qualifications, years of experience</li>
+        <li>Leadership and cultural competencies</li>
+        <li>How would you pitch this role? How would you pitch the team and culture?</li>
+        <li>Interview process — who's involved, what each interviewer is testing for, timing</li>
+        <li>Ideal titles, companies, and backgrounds to target</li>
+      </ul>
+      <div class="skill-callout"><strong>/na-cleanup</strong> — tightens and formats the completed NA after the kickoff call.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <div class="section-label"></div>
+      <div class="section-title">Leveling Decision</div>
+      <div class="section-toggle">&#9660;</div>
+    </div>
+    <div class="section-body open">
+      <p style="font-size:12.5px;color:#888;margin:10px 0 12px;line-height:1.5;">Select the track and level for this role. Use the key signal to confirm fit before the kickoff call.</p>
+      <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;">
+        <button class="track-btn active" onclick="showTrack('prof',this)">Professional</button>
+        <button class="track-btn" onclick="showTrack('tech',this)">Technical</button>
+        <button class="track-btn" onclick="showTrack('mgmt',this)">Management</button>
+        <button class="track-btn" onclick="showTrack('exec',this)">Executive</button>
+      </div>
+
+      <div class="track-panel" id="track-prof">
+        <div class="level-track-label">Sales &middot; Client Services &middot; Consulting &middot; Marketing &middot; Admin</div>
+        <div class="level-grid">
+          <div class="level-card" onclick="selectLevel(this,'P1')"><div class="level-code">P1</div><div class="level-title-name">Associate</div><div class="level-exp">0&ndash;2 yrs</div><div class="level-signal">Routine tasks, close supervision. Learns tools and processes.</div></div>
+          <div class="level-card" onclick="selectLevel(this,'P2')"><div class="level-code">P2</div><div class="level-title-name">Specialist</div><div class="level-exp">2&ndash;4 yrs</div><div class="level-signal">Moderate scope, some independence. Resolves routine challenges.</div></div>
+          <div class="level-card" onclick="selectLevel(this,'P3')"><div class="level-code">P3</div><div class="level-title-name">Senior</div><div class="level-exp">5&ndash;8 yrs</div><div class="level-signal">Leads significant projects. High independence. Mentors others.</div></div>
+          <div class="level-card" onclick="selectLevel(this,'P4')"><div class="level-code">P4</div><div class="level-title-name">Lead</div><div class="level-exp">8&ndash;12+ yrs</div><div class="level-signal">Expert. Shapes team direction. Recognized subject-matter authority.</div></div>
+        </div>
+      </div>
+
+      <div class="track-panel" id="track-tech" style="display:none">
+        <div class="level-track-label">Engineering &middot; Product Management &middot; UX/UI</div>
+        <div class="level-grid">
+          <div class="level-card" onclick="selectLevel(this,'T1')"><div class="level-code">T1</div><div class="level-title-name">Associate</div><div class="level-exp">0&ndash;2 yrs</div><div class="level-signal">Clearly defined tasks. Close direction. Builds foundational skills.</div></div>
+          <div class="level-card" onclick="selectLevel(this,'T2')"><div class="level-code">T2</div><div class="level-title-name">Specialist</div><div class="level-exp">2&ndash;5 yrs</div><div class="level-signal">Moderate complexity. Executes within a defined roadmap. Cross-functional work.</div></div>
+          <div class="level-card" onclick="selectLevel(this,'T3')"><div class="level-code">T3</div><div class="level-title-name">Senior</div><div class="level-exp">5&ndash;8 yrs</div><div class="level-signal">Owns product area or component. Shapes roadmap. Drives trade-offs across teams.</div></div>
+          <div class="level-card" onclick="selectLevel(this,'T4')"><div class="level-code">T4</div><div class="level-title-name">Lead / Staff</div><div class="level-exp">8&ndash;12 yrs</div><div class="level-signal">Cross-team influence. Defines strategy. Sets technical standards others follow.</div></div>
+          <div class="level-card" onclick="selectLevel(this,'T5')"><div class="level-code">T5</div><div class="level-title-name">Principal</div><div class="level-exp">12+ yrs</div><div class="level-signal">Shapes org direction. Trusted advisor to leadership. Internal thought leader.</div></div>
+          <div class="level-card" onclick="selectLevel(this,'T6')"><div class="level-code">T6</div><div class="level-title-name">Sr. Principal</div><div class="level-exp">15+ yrs</div><div class="level-signal">World-class authority. Defines enterprise-level vision. Industry influence.</div></div>
+        </div>
+      </div>
+
+      <div class="track-panel" id="track-mgmt" style="display:none">
+        <div class="level-track-label">People Managers</div>
+        <div class="level-grid">
+          <div class="level-card" onclick="selectLevel(this,'M1')"><div class="level-code">M1</div><div class="level-title-name">Supervisor</div><div class="level-exp"></div><div class="level-signal">Supervises ICs. Follows established policies. Gains cooperation of others.</div></div>
+          <div class="level-card" onclick="selectLevel(this,'M2')"><div class="level-code">M2</div><div class="level-title-name">Manager</div><div class="level-exp"></div><div class="level-signal">Manages through subordinate supervisors. Budget responsibility. Cross-functional coordination.</div></div>
+          <div class="level-card" onclick="selectLevel(this,'M3')"><div class="level-code">M3</div><div class="level-title-name">Sr. Manager</div><div class="level-exp"></div><div class="level-signal">Sets operational objectives. Manages two or more sections or departments.</div></div>
+          <div class="level-card" onclick="selectLevel(this,'M4')"><div class="level-code">M4</div><div class="level-title-name">Director</div><div class="level-exp"></div><div class="level-signal">Strategic plans. Manages department managers. Broad functional ownership.</div></div>
+          <div class="level-card" onclick="selectLevel(this,'M5')"><div class="level-code">M5</div><div class="level-title-name">Sr. Director</div><div class="level-exp"></div><div class="level-signal">Develops corporate policies. Influences policymaking. Directs multiple functional areas.</div></div>
+        </div>
+      </div>
+
+      <div class="track-panel" id="track-exec" style="display:none">
+        <div class="level-track-label">Executive Leadership</div>
+        <div class="level-grid">
+          <div class="level-card" onclick="selectLevel(this,'E7')"><div class="level-code">E7</div><div class="level-title-name">VP</div><div class="level-exp"></div><div class="level-signal">Sets vision for a significant business unit. Manages Directors. Senior client-facing authority.</div></div>
+          <div class="level-card" onclick="selectLevel(this,'E8')"><div class="level-code">E8</div><div class="level-title-name">SVP</div><div class="level-exp"></div><div class="level-signal">Multiple business units. Sets vision for several exec-led organizations.</div></div>
+          <div class="level-card" onclick="selectLevel(this,'E0')"><div class="level-code">E0</div><div class="level-title-name">CXO / EVP</div><div class="level-exp"></div><div class="level-signal">Full org ownership. Sets vision and direction across the entire company.</div></div>
+        </div>
+      </div>
+
+      <div class="level-decision-bar" id="level-decision-bar">
+        <span>Level confirmed: <strong id="level-decision-label">—</strong></span>
+        <button onclick="clearLevel()" style="background:none;border:none;font-size:11px;color:var(--red);cursor:pointer;font-weight:600;padding:2px 6px;">Clear</button>
+      </div>
+    </div>
+  </div>
+
 </div>
 
 <!-- PHASE 2: KICKOFF -->
@@ -199,11 +307,24 @@
         <li>Clarify interview process and panel — limit to 4 sessions max</li>
         <li>Define what each interviewer is testing for and meeting length</li>
         <li>Discuss timeline: upcoming travel / vacation, willingness to schedule outside business hours</li>
-        <li>Review application form automation</li>
-        <li>Decide whether to share salary range in outreach</li>
       </ul>
       <div class="note"><strong>48-hour deliverable:</strong> Draft JD, scorecard, and outreach message for HM approval.</div>
       <div class="skill-callout"><strong>/na-cleanup</strong> — tighten and format the Needs Assessment after the kickoff call.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <div class="section-label"></div>
+      <div class="section-title">Needs Assessment &amp; screen prep <span class="skill-badge">na-cleanup</span> <span class="skill-badge">recruiter-screen-script</span></div>
+      <div class="section-toggle">&#9660;</div>
+    </div>
+    <div class="section-body">
+      <ul class="checklist">
+        <li>Finalize and format Needs Assessment using skill</li>
+        <li>Generate screen script — includes questions drawn from NA to guide the recruiter screen</li>
+      </ul>
+      <div class="skill-callout"><strong>/na-cleanup</strong> — tightens and formats the NA post-kickoff.<br><strong>/recruiter-screen-script</strong> — generates a 30-minute screen script with role-specific questions from the JD and NA.</div>
     </div>
   </div>
 
@@ -227,16 +348,16 @@
   <div class="section">
     <div class="section-head" onclick="toggle(this)">
       <div class="section-label"></div>
-      <div class="section-title">Interview setup <span class="skill-badge">ashby-interview-plans</span> <span class="skill-badge">recruiter-screen-script</span></div>
+      <div class="section-title">Interview setup <span class="skill-badge">ashby-interview-plans</span></div>
       <div class="section-toggle">&#9660;</div>
     </div>
     <div class="section-body">
       <ul class="checklist">
         <li>Draft scorecard in Ashby</li>
         <li>Set up interview stages and plan</li>
-        <li>Generate recruiter screen script for the role</li>
+        
       </ul>
-      <div class="skill-callout"><strong>/ashby-interview-plans</strong> — add, rename, or reorder interview stages in Ashby.<br><strong>/recruiter-screen-script</strong> — generates a 30-minute screen script from the JD and Needs Assessment.</div>
+      <div class="skill-callout"><strong>/ashby-interview-plans</strong> — add, rename, or reorder interview stages in Ashby.</div>
     </div>
   </div>
 
@@ -280,6 +401,20 @@
   <div class="section">
     <div class="section-head" onclick="toggle(this)">
       <div class="section-label"></div>
+      <div class="section-title">Talent mapping <span class="skill-badge">SeekOut MCP</span></div>
+      <div class="section-toggle">&#9660;</div>
+    </div>
+    <div class="section-body open">
+      <ul class="checklist">
+        <li>Use SeekOut MCP to build talent mapping spreadsheets for the role</li>
+        <li>Export candidate lists to support sourcing pipeline</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <div class="section-label"></div>
       <div class="section-title">Outreach <span class="skill-badge">outreach-sequence</span></div>
       <div class="section-toggle">&#9660;</div>
     </div>
@@ -300,7 +435,7 @@
     </div>
     <div class="section-body open">
       <ul class="checklist">
-        <li>Assess LI profiles against JD and NA before reaching out</li>
+        <li>Recruiter assesses LI profile and resume (if available via applicant) against JD and NA before reaching out</li>
         <li>Verify company backgrounds, PE exposure, and market context</li>
       </ul>
       <div class="skill-callout"><strong>/li-profile-fit</strong> — quick fit assessment from a LinkedIn profile before a screen.<br><strong>/company-check</strong> — looks up company type, PE ownership, size, and market to contextualize a candidate's background.</div>
@@ -371,9 +506,11 @@
     <div class="section-body open">
       <ul class="checklist">
         <li>Maximum 4 interview sessions</li>
+        <li>HM and candidate receive separate, unique calendar invites for each interview</li>
         <li>Add Office Manager (Cierra) to all in-person interview calendar invitations</li>
-        
+        <li>Include candidate write-up in the body of each interviewer-facing event invite — name, role, background summary, what to evaluate, and resume link</li>
       </ul>
+      <div class="skill-callout"><strong>/candidate-summary</strong> — generates the candidate brief from a screen transcript and resume. Paste the output into the event description before sending interviewer invites.</div>
     </div>
   </div>
 
@@ -385,8 +522,8 @@
     </div>
     <div class="section-body">
       <ul class="checklist">
-        <li>HM receives Ashby feedback link same day as each interview</li>
-        <li>Complete Ashby scorecard after each interview</li>
+        <li>Ashby feedback link and scorecard are included in the calendar event details for each interview</li>
+        <li>Interviewers complete scorecard after each interview</li>
         <li>Ratings: Strong No / No / Yes / Strong Yes</li>
         <li>Rating drives promotion to next stage</li>
       </ul>
@@ -403,7 +540,7 @@
     <div class="section-body">
       <ul class="checklist">
         
-        <li>Recruiter requests references — both volunteered and back-channel</li>
+        <li>Recruiter requests references from candidate</li>
       </ul>
     </div>
   </div>
@@ -426,6 +563,7 @@
       <ul class="checklist">
         <li>Base compensation</li>
         <li>Other comp: bonus, commission, etc.</li>
+        <li>Confirm commission structure (if relevant)</li>
         <li>Exact title</li>
         <li>Start date options — provided by People, approved by Lynn</li>
       </ul>
@@ -462,6 +600,20 @@
       </ul>
     </div>
   </div>
+
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <div class="section-label"></div>
+      <div class="section-title">Operation Bear Hug</div>
+      <div class="section-toggle">&#9660;</div>
+    </div>
+    <div class="section-body">
+      <ul class="checklist">
+        <li>Recruiter sends a team-wide message announcing the offer</li>
+        <li>Ask every interviewer to send the candidate a personal note — email or text — congratulating them on the offer, thanking them for their time, and expressing excitement about welcoming them to Red Oak</li>
+      </ul>
+    </div>
+  </div>
 </div>
 
 <!-- PHASE 6: ONBOARDING -->
@@ -474,10 +626,24 @@
   <div class="section">
     <div class="section-head" onclick="toggle(this)">
       <div class="section-label"></div>
+      <div class="section-title">Notify the team</div>
+      <div class="section-toggle">&#9660;</div>
+    </div>
+    <div class="section-body">
+      <ul class="checklist">
+        <li>Share start date via calendar invite with: Lynn Alvaro (Director of HR), Jordan Okruhlik (HR Generalist), Kristin Runyan (Chief People Officer), Cierra Saathoff (Office Manager), and hiring manager</li>
+        <li>Begin onboarding checklist: background check, Jira ticket, etc.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <div class="section-label"></div>
       <div class="section-title">Close the req <span class="skill-badge">req-closed</span></div>
       <div class="section-toggle">&#9660;</div>
     </div>
-    <div class="section-body open">
+    <div class="section-body">
       <ul class="checklist">
         <li>Mark role as filled in Ashby</li>
         <li>Archive or decline remaining candidates</li>
@@ -489,59 +655,14 @@
   <div class="section">
     <div class="section-head" onclick="toggle(this)">
       <div class="section-label"></div>
-      <div class="section-title">Notify the team</div>
-      <div class="section-toggle">&#9660;</div>
-    </div>
-    <div class="section-body">
-      <ul class="checklist">
-        <li>Share start date with Office Manager (Cierra) and Lynn via calendar invite and Slack (or email)</li>
-        <li>Calendar invite to hiring manager with start date</li>
-        <li>Begin onboarding checklist: background check, Jira ticket, etc.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-head" onclick="toggle(this)">
-      <div class="section-label"></div>
-      <div class="section-title">Remote candidate travel logistics</div>
-      <div class="section-toggle">&#9660;</div>
-    </div>
-    <div class="section-body">
-      <ul class="checklist">
-        <li>Request flight info from candidate</li>
-        <li>Share with Sam — Sam books hotel and sends confirmation</li>
-        <li>If events: Event Coordinator / Sam sends email with dates and action items</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-head" onclick="toggle(this)">
-      <div class="section-label"></div>
-      <div class="section-title">Candidate communications</div>
+      <div class="section-title">Candidate communications (Jordan Okruhlik)</div>
       <div class="section-toggle">&#9660;</div>
     </div>
     <div class="section-body">
       <ul class="checklist">
         <li>Email onboarding info, benefits info, and information link</li>
         <li>Build orientation schedule and send invitations</li>
-        <li>Email orientation schedule to hiring manager</li>
-        <li>Conduct 2-day orientation</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-head" onclick="toggle(this)">
-      <div class="section-label"></div>
-      <div class="section-title">Post-hire feedback</div>
-      <div class="section-toggle">&#9660;</div>
-    </div>
-    <div class="section-body">
-      <ul class="checklist">
-        <li>Hiring manager survey: what did you like / not like about the process?</li>
-        <li>Candidate survey: how was your experience?</li>
+        <li>Conduct 2.5-day orientation</li>
       </ul>
     </div>
   </div>
@@ -573,6 +694,24 @@ function toggle(head) {
   const isOpen = body.classList.contains('open');
   body.classList.toggle('open', !isOpen);
   arrow.classList.toggle('open', !isOpen);
+}
+function showTrack(id, btn) {
+  document.querySelectorAll('.track-panel').forEach(p => p.style.display = 'none');
+  document.querySelectorAll('.track-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('track-' + id).style.display = 'block';
+  btn.classList.add('active');
+}
+function selectLevel(card, code) {
+  document.querySelectorAll('.level-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  const bar = document.getElementById('level-decision-bar');
+  const label = document.getElementById('level-decision-label');
+  bar.style.display = 'flex';
+  label.textContent = code + ' · ' + card.querySelector('.level-title-name').textContent;
+}
+function clearLevel() {
+  document.querySelectorAll('.level-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById('level-decision-bar').style.display = 'none';
 }
 </script>
 </body>
